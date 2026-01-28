@@ -1,0 +1,14 @@
+DROP DATABASE IF EXISTS 'comic_db';
+CREATE DATABASE 'comic_db';
+USE 'comic_db';
+
+CREATE TABLE user (
+    user_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
+    username VARCHAR(60) NOT NULL,
+    followers INT UNSIGNED DEFAULT 0,
+    following INT UNSIGNED DEFAULT 0,
+    member_since DATETIME DEFAULT CURRENT_TIMESTAMP,
+    avi TEXT,
+    isActive BOOLEAN,
+    CONSTRAINT pk_user PRIMARY KEY (user_id)
+);
