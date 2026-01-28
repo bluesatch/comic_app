@@ -12,3 +12,9 @@ CREATE TABLE user (
     isActive BOOLEAN,
     CONSTRAINT pk_user PRIMARY KEY (user_id)
 );
+
+CREATE TABLE publisher(
+    publisher_id UNSIGNED AUTO_INCREMENT,
+    name VARCHAR(60) NOT NULL UNIQUE
+    CONSTRAINT pk_publisher PRIMARY KEY (publisher_id)
+)
