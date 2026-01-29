@@ -18,8 +18,15 @@ CREATE TABLE user (
 );
 
 CREATE TABLE publisher(
-    publisher_id UNSIGNED AUTO_INCREMENT,
+    publisher_id UNSIGNED AUTO_INCREMENT NOT NULL,
     name VARCHAR(60) NOT NULL UNIQUE,
     CONSTRAINT pk_publisher PRIMARY KEY (publisher_id)
 );
 
+CREATE TABLE comic(
+    comic_id INT UNSIGNED AUTO_INCREMENT,
+    title VARCHAR(60) NOT NULL UNIQUE,
+    publisher_id INT UNSIGNED AUTO_INCREMENT NOT NULL
+    CONSTRAINT pk_publisher PRIMARY KEY (publisher)
+    CONSTRAINT fk_pub_com FOREIGN KEY (publisher) REFERENCES publisher (publisher_id)
+)
