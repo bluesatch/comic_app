@@ -24,9 +24,16 @@ CREATE TABLE publisher(
 );
 
 CREATE TABLE comic(
-    comic_id INT UNSIGNED AUTO_INCREMENT,
+    comic_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
     title VARCHAR(60) NOT NULL UNIQUE,
     publisher_id INT UNSIGNED AUTO_INCREMENT NOT NULL
     CONSTRAINT pk_publisher PRIMARY KEY (publisher)
     CONSTRAINT fk_pub_com FOREIGN KEY (publisher) REFERENCES publisher (publisher_id)
+)
+
+CREATE TABLE teams(
+    team_name INT UNSIGNED AUTO_INCREMENT NOT NULL,
+    publisher_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
+    CONSTRAINT pk_publisher PRIMARY KEY (publisher),
+    CONSTRAINT fk_tea_pub FOREIGN KEY (publisher) REFERENCES publisher (publisher_id)
 )
