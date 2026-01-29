@@ -1,6 +1,7 @@
 DROP DATABASE IF EXISTS 'comic_db';
 CREATE DATABASE 'comic_db';
 USE 'comic_db';
+-- user, publisher, character, comic, writer, artist
 
 CREATE TABLE user (
     user_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
