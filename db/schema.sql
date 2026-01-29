@@ -4,17 +4,22 @@ USE 'comic_db';
 
 CREATE TABLE user (
     user_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
-    username VARCHAR(60) NOT NULL,
+    username VARCHAR(60) NOT NULL UNIQUE,
     followers INT UNSIGNED DEFAULT 0,
     following INT UNSIGNED DEFAULT 0,
     member_since DATETIME DEFAULT CURRENT_TIMESTAMP,
+    address VARCHAR(100),
+    city VARCHAR(60),
+    state CHAR(2),
+    zip VARCHAR(10)
     avi TEXT,
-    isActive BOOLEAN,
+    isActive BOOLEAN DEFAULT true,
     CONSTRAINT pk_user PRIMARY KEY (user_id)
 );
 
 CREATE TABLE publisher(
     publisher_id UNSIGNED AUTO_INCREMENT,
-    name VARCHAR(60) NOT NULL UNIQUE
+    name VARCHAR(60) NOT NULL UNIQUE,
     CONSTRAINT pk_publisher PRIMARY KEY (publisher_id)
-)
+);
+
