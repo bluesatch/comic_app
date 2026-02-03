@@ -13,7 +13,7 @@ CREATE TABLE users (
     state CHAR(2),
     zip VARCHAR(10),
     avi TEXT,
-    isActive BOOLEAN DEFAULT true,
+    is_active BOOLEAN DEFAULT true,
     CONSTRAINT pk_user PRIMARY KEY (user_id)
 );
 
