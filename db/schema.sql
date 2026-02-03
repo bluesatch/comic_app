@@ -3,7 +3,7 @@ CREATE DATABASE 'comic_db';
 USE 'comic_db';
 -- user, publisher, character, comic, writer, artist
 
-CREATE TABLE user (
+CREATE TABLE `user` (
     user_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
     username VARCHAR(60) NOT NULL UNIQUE,
     followers INT UNSIGNED DEFAULT 0,
@@ -12,9 +12,9 @@ CREATE TABLE user (
     address VARCHAR(100),
     city VARCHAR(60),
     state CHAR(2),
-    zip VARCHAR(10)
+    zip VARCHAR(10),
     avi TEXT,
-    isActive BOOLEAN DEFAULT true,
+    is_active BOOLEAN DEFAULT true,
     CONSTRAINT pk_user PRIMARY KEY (user_id)
 );
 
