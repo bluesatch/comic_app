@@ -72,3 +72,27 @@ CREATE TABLE teams(
     CONSTRAINT uq_team_name UNIQUE (team_name),
     CONSTRAINT fk_team_pub FOREIGN KEY (publisher_id) REFERENCES publisher (publisher_id)
 );
+
+CREATE TABLE character_teams (
+    character_id INT UNSIGNED NOT NULL,
+    team_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (character_id, team_id),
+    CONSTRAINT fk_char_char FOREIGN KEY (character_id) REFERENCES characters(character_id),
+    CONSTRAINT fk_char_team FOREIGN KEY (team_id) REFERENCES teams(team_id)
+);
+
+CREATE TABLE comic_writer (
+    comic_id INT UNSIGNED NOT NULL,
+    writer_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (comic_id, writer_id),
+    CONSTRAINT fk_cw_com FOREIGN KEY (comic_id) REFERENCES comics(comic_id),
+    CONSTRAINT fk_cw_writ FOREIGN KEY (writer_id) REFERENCES writers(writer_id)
+);
+
+CREATE TABLE comic_artist (
+    comic_id INT UNSIGNED NOT NULL,
+    artist_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (comic_id, artist_id),
+    CONSTRAINT fk_ca_com FOREIGN KEY (comic_id) REFERENCES comics(comic_id),
+    CONSTRAINT fk_ca_art FOREIGN KEY (artist_id) REFERENCES artists(artist_id)
+);
