@@ -42,21 +42,21 @@ CREATE TABLE characters (
     CONSTRAINT fk_pub_char FOREIGN KEY (publisher_id) REFERENCES publisher (publisher_id),
     CONSTRAINT fk_cre_char FOREIGN KEY (creator_id) REFERENCES creator (creator_id)
 );
-CREATE TABLE writer (
+CREATE TABLE writers (
     writer_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
     first_name VARCHAR(40),
     last_name VARCHAR(40),
     CONSTRAINT pk_writer PRIMARY KEY (writer_id)
 );
 
-CREATE TABLE artist (
+CREATE TABLE artists (
     artist_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
     first_name VARCHAR(40),
     last_name VARCHAR(40),
     CONSTRAINT pk_artist PRIMARY KEY (artist_id)
 );
 
-CREATE TABLE comic(
+CREATE TABLE comics (
     comic_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
     title VARCHAR(60) NOT NULL UNIQUE,
     publisher_id INT UNSIGNED NOT NULL,
