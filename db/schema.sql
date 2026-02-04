@@ -96,9 +96,3 @@ CREATE TABLE comic_artist (
     CONSTRAINT fk_ca_com FOREIGN KEY (comic_id) REFERENCES comics(comic_id),
     CONSTRAINT fk_ca_art FOREIGN KEY (artist_id) REFERENCES artists(artist_id)
 );
-
-INSERT INTO users (username, address, city, state, zip, avi)
-VALUES 
-('M0NGER', '123 State Street', 'Jackson', 'MS', '39202', 'avatar1.jpeg'),
-('MarvelG1rl', '789 Main Street', 'Dallas', 'TX', '78945', 'avatar2.jpeg'),
-('DCGuy5', '456 North Street', 'Gotham', 'NY', '456123', 'avatar3.png');
