@@ -1,13 +1,17 @@
 const express = require('express')
-const server = express()
+const app = express()
 const helmet = require('helmet')
 const cors = require('cors')
 const router = require('./app/routes/router')
 require('dotenv').config()
-const port = process.env.PORT || 3000
 
-server.use(helmet()).use(cors).use(express.json()).use(express.urlencoded({ extended: true}))
+app.use(helmet())
+app.use(cors())
+app.use(express.json())
+app.use(express.urlencoded({ extended: true}))
 
-server.use('/', router)
+app.use('/', router)
 
-server.listen(port, ()=> console.log(`Port ${port} is up, up, and away at http://localhost:${port}`))
+
+const PORT = process.env.PORT || 3001
+app.listen(PORT, ()=> console.log(`Port is running at http://localhost:${PORT}`))
