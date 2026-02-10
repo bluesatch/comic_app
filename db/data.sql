@@ -26,7 +26,7 @@ VALUES
 ('Bill', 'Everet'),
 ('Roy', 'Thomas'),
 ('Len', 'Wein'),
-('John', 'Romita Sr.')
+('John', 'Romita Sr.'),
 ('Joe', 'Siegel'),
 ('Joe', 'Shuster'),
 ('Bob', 'Kane'),
@@ -88,9 +88,9 @@ VALUES
 ('John L.', 'Goldwater'),
 ('George', 'Gladir'),
 ('Dan', 'Decarlo'),
-('Dan', 'Parent')
+('Dan', 'Parent');
 
-INSERT INTO character (
+INSERT INTO characters (
     first_name, last_name, alias, first_app, publisher_id, creator_id
 )
 VALUES
@@ -143,5 +143,5 @@ VALUES
 ('Matt', 'Murdock', 'Daredevil', 1964,
 (SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
 (SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
-),
+);
 
