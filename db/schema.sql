@@ -38,7 +38,7 @@ CREATE TABLE characters (
     first_app YEAR,
     publisher_id INT UNSIGNED NOT NULL,
     creator_id INT UNSIGNED NOT NULL,
-    CONSTRAINT pk_character PRIMARY KEY (character_id),
+    CONSTRAINT pk_character PRIMARY KEY (characters_id),
     CONSTRAINT fk_pub_char FOREIGN KEY (publisher_id) REFERENCES publisher (publisher_id),
     CONSTRAINT fk_cre_char FOREIGN KEY (creator_id) REFERENCES creator (creator_id)
 );
@@ -78,7 +78,7 @@ CREATE TABLE team(
 CREATE TABLE character_team (
     characters_id INT UNSIGNED NOT NULL,
     team_id INT UNSIGNED NOT NULL,
-    PRIMARY KEY (character_id, team_id),
+    PRIMARY KEY (characters_id, team_id),
     CONSTRAINT fk_char_char FOREIGN KEY (characters_id) REFERENCES characters(characters_id),
     CONSTRAINT fk_char_team FOREIGN KEY (team_id) REFERENCES team(team_id)
 );
