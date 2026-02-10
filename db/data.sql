@@ -74,7 +74,6 @@ VALUES
 ('Robert E.', 'Howard'),
 ('Kevin', 'Eastman'),
 ('Peter', 'Laird'),
-('Roy', 'Thomas'),
 ('Barry', 'Windsor-Smith'),
 ('Forrest J', 'Ackerman'),
 ('Trina', 'Robbins'),
@@ -90,58 +89,23 @@ VALUES
 ('Dan', 'Decarlo'),
 ('Dan', 'Parent');
 
+SET @marvel_id = (SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics');
+SET @stan_lee_id = (SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee');
+SET @joe_simon_id = (SELECT creator_id FROM creator WHERE first_name = 'Joe' AND last_name = 'Simon');
+SET @roy_thomas_id = (SELECT creator_id FROM creator WHERE first_name = 'Roy' AND last_name = 'Thomas');
+
 INSERT INTO characters (
     first_name, last_name, alias, first_app, publisher_id, creator_id
 )
 VALUES
---Spider-Man 
-('Peter', 'Parker', 'Spider-Man', 1962,
-(SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
-(SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
-),
---Iron Man
-('Tony', 'Stark', 'Iron Man', 1963,
-(SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
-(SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
-),
---Captian America
-('Steve', 'Rogers', 'Captian America', 1940,
-(SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
-(SELECT creator_id FROM creator WHERE first_name = 'Joe' AND last_name = 'Simon')
-),
---Thor
-('Thor', 'Odinson', 'Thor', 1962,
-(SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
-(SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
-),
---Hulk
-('Bruce', 'Banner', 'The Incredible Hulk', 1962,
-(SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
-(SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
-),
---Black Widow
-('Natasha', 'Romanoff', 'Black Widow', 1964,
-(SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
-(SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
-),
---Wolverine
-('Logan', '', 'Wolverine', 1974,
-(SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
-(SELECT creator_id FROM creator WHERE first_name = 'Roy' AND last_name = 'Thomas')
-),
---Doctor Strange
-('Stephen', 'Strange', 'Doctor Strange', 1963,
-(SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
-(SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
-),
---Black Panther
-('TChalla', '', 'Black Panther', 1966,
-(SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
-(SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
-),
---Daredevil
-('Matt', 'Murdock', 'Daredevil', 1964,
-(SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
-(SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
-);
+('Peter', 'Parker', 'Spider-Man', 1962, @marvel_id, @stan_lee_id),
+('Tony', 'Stark', 'Iron Man', 1963, @marvel_id, @stan_lee_id),
+('Steve', 'Rogers', 'Captian America', 1940, @marvel_id, @joe_simon_id),
+('Thor', 'Odinson', 'Thor', 1962, @marvel_id, @stan_lee_id),
+('Bruce', 'Banner', 'The Incredible Hulk', 1962, @marvel_id, @stan_lee_id),
+('Natasha', 'Romanoff', 'Black Widow', 1964, @marvel_id, @stan_lee_id),
+('Logan', '', 'Wolverine', 1974, @marvel_id, @roy_thomas_id),
+('Stephen', 'Strange', 'Doctor Strange', 1963, @marvel_id, @stan_lee_id),
+('TChalla', '', 'Black Panther', 1966, @marvel_id, @stan_lee_id),
+('Matt', 'Murdock', 'Daredevil', 1964, @marvel_id, @stan_lee_id);
 
