@@ -36,7 +36,7 @@ CREATE TABLE character (
     last_name VARCHAR(40),
     alias VARCHAR(40),
     first_app YEAR,
-    publisher_id INT UNSIGNED,
+    publisher_id INT UNSIGNED NOT NULL,
     creator_id INT UNSIGNED NOT NULL,
     CONSTRAINT pk_character PRIMARY KEY (character_id),
     CONSTRAINT fk_pub_char FOREIGN KEY (publisher_id) REFERENCES publisher (publisher_id),
@@ -77,7 +77,7 @@ CREATE TABLE character_team (
     character_id INT UNSIGNED NOT NULL,
     team_id INT UNSIGNED NOT NULL,
     PRIMARY KEY (character_id, team_id),
-    CONSTRAINT fk_char_char FOREIGN KEY (character_id) REFERENCES characters(character_id),
+    CONSTRAINT fk_char_char FOREIGN KEY (character_id) REFERENCES character(character_id),
     CONSTRAINT fk_char_team FOREIGN KEY (team_id) REFERENCES team(team_id)
 );
 
