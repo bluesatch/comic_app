@@ -42,6 +42,8 @@ CREATE TABLE character (
     CONSTRAINT fk_pub_char FOREIGN KEY (publisher_id) REFERENCES publisher (publisher_id),
     CONSTRAINT fk_cre_char FOREIGN KEY (creator_id) REFERENCES creator (creator_id)
 );
+
+
 CREATE TABLE writer (
     writer_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
     first_name VARCHAR(40),
