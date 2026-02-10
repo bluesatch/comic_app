@@ -30,8 +30,8 @@ CREATE TABLE creator (
     CONSTRAINT pk_creator PRIMARY KEY (creator_id)
 );
 
-CREATE TABLE character (
-    character_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
+CREATE TABLE characters (
+    characters_id INT UNSIGNED AUTO_INCREMENT NOT NULL,
     first_name VARCHAR(40),
     last_name VARCHAR(40),
     alias VARCHAR(40),
@@ -76,10 +76,10 @@ CREATE TABLE team(
 );
 
 CREATE TABLE character_team (
-    character_id INT UNSIGNED NOT NULL,
+    characters_id INT UNSIGNED NOT NULL,
     team_id INT UNSIGNED NOT NULL,
     PRIMARY KEY (character_id, team_id),
-    CONSTRAINT fk_char_char FOREIGN KEY (character_id) REFERENCES character(character_id),
+    CONSTRAINT fk_char_char FOREIGN KEY (characters_id) REFERENCES characters(characters_id),
     CONSTRAINT fk_char_team FOREIGN KEY (team_id) REFERENCES team(team_id)
 );
 

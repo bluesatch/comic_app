@@ -23,11 +23,11 @@ VALUES
 ('Jack', 'Kirby'),
 ('Joe', 'Simon'),
 ('Don', 'Rico'),
-('Bill', 'Everet'),
+('Bill', 'Everett'),
 ('Roy', 'Thomas'),
 ('Len', 'Wein'),
-('John', 'Romita Sr.')
-('Joe', 'Siegel'),
+('John', 'Romita Sr.'),
+('Jerry', 'Siegel'),
 ('Joe', 'Shuster'),
 ('Bob', 'Kane'),
 ('Bill', 'Finger'),
@@ -39,7 +39,7 @@ VALUES
 ('Gil', 'Kane'),
 ('Mort', 'Weisinger'),
 ('Paul', 'Norris'),
-('Marv', 'Wolfman'),
+('Marc', 'Wolfman'),
 ('George', 'Perez'),
 ('Joseph', 'Samachson'),
 ('Joe', 'Certa'),
@@ -52,12 +52,12 @@ VALUES
 ('Robert', 'Kirkman'),
 ('Cory', 'Walker'),
 ('Marv', 'Silvestri'),
-('David', 'Whol'),
+('David', 'Wohl'),
 ('Brian', 'Haberlin'),
 ('Michael', 'Turner'),
 ('Jim', 'Valentino'),
 ('Neil', 'Gaiman'),
-('Sam', 'Keith'),
+('Sam', 'Kieth'),
 ('Rob', 'Liefeld'),
 ('Paul', 'Grist'),
 ('Mike', 'Mignola'),
@@ -74,7 +74,6 @@ VALUES
 ('Robert E.', 'Howard'),
 ('Kevin', 'Eastman'),
 ('Peter', 'Laird'),
-('Roy', 'Thomas'),
 ('Barry', 'Windsor-Smith'),
 ('Forrest J', 'Ackerman'),
 ('Trina', 'Robbins'),
@@ -84,11 +83,11 @@ VALUES
 ('Fran', 'Striker'),
 ('Edgar Rice', 'Burroughs'),
 ('Alex', 'Raymond'),
-('Bob', 'Montanta'),
+('Bob', 'Montana'),
 ('John L.', 'Goldwater'),
 ('George', 'Gladir'),
-('Dan', 'Decarlo'),
-('Dan', 'Parent')
+('Dan', 'DeCarlo'),
+('Dan', 'Parent');
 
 INSERT INTO character (
     first_name, last_name, alias, first_app, publisher_id, creator_id
@@ -104,8 +103,8 @@ VALUES
 (SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
 (SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
 ),
---Captian America
-('Steve', 'Rogers', 'Captian America', 1940,
+--Captain America
+('Steve', 'Rogers', 'Captain America', 1940,
 (SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
 (SELECT creator_id FROM creator WHERE first_name = 'Joe' AND last_name = 'Simon')
 ),
@@ -144,4 +143,18 @@ VALUES
 (SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
 (SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')
 ),
-
+--Superman
+('Clark', 'Kent', 'Superman', 1938,
+(SELECT publisher_id FROM publisher WHERE name = 'DC Comics'),
+(SELECT creator_id FROM creator WHERE first_name = 'Jerry' AND last_name = 'Siegel')
+),
+--Batman
+('Bruce', 'Wayne', 'Batman', 1939,
+(SELECT publisher_id FROM publisher WHERE name = 'DC Comics'),
+(SELECT creator_id FROM creator WHERE first_name = 'Bob' AND last_name = 'Kane')
+),
+--Woner Woman
+('Diana', 'Prince', 'Wonder Woman', 1941,
+(SELECT publisher_id FROM publisher WHERE name = 'DC Comics'),
+(SELECT creator_id FROM creator WHERE first_name = 'William' AND last_name = 'Moulton Marston')
+),
