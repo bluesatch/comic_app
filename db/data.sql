@@ -27,7 +27,7 @@ VALUES
 ('Roy', 'Thomas'),
 ('Len', 'Wein'),
 ('John', 'Romita Sr.'),
-('Jerry', 'Siegel'),
+('Joe', 'Siegel'),
 ('Joe', 'Shuster'),
 ('Bob', 'Kane'),
 ('Bill', 'Finger'),
@@ -86,12 +86,10 @@ VALUES
 ('Bob', 'Montana'),
 ('John L.', 'Goldwater'),
 ('George', 'Gladir'),
-('Dan', 'DeCarlo'),
+('Dan', 'Decarlo'),
 ('Dan', 'Parent');
 
-INSERT INTO characters (
-    first_name, last_name, alias, first_app, publisher_id, creator_id
-)
+INSERT INTO characters (first_name, last_name, alias, first_app, publisher_id, creator_id)
 VALUES
 ('Peter', 'Parker', 'Spider-Man', 1962, @marvel_id, @stan_lee_id),
 ('Tony', 'Stark', 'Iron Man', 1963, @marvel_id, @stan_lee_id),
@@ -112,6 +110,6 @@ VALUES
 ('Victor', 'Stone', 'Cyborg', 1980, @dc_id, @marv_wolfman_id),
 ('Jonn', 'Jonzz', 'Martian Manhunter', @dc_id, @joseph_samachson_id),
 ('Harleen', 'Quinzel', 'Harley Quinn', 1993, @dc_id, @paul_dini_id),
-('Billy', 'Baston', 'Shazam', 1940, @dc_id, @c_c_beck_id),
+('Billy', 'Baston', 'Shazam', 1940, @dc_id, @c_c_beck_id);
 
-;
+
