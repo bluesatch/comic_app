@@ -2,7 +2,7 @@ const con = require('../../../config/dbconfig')
 
 const userDao = {
 
-    table: 'users'
+    table: 'user'
 }
 
 module.exports = userDao

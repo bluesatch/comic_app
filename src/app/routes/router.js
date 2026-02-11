@@ -10,10 +10,10 @@ router.get('/', (req, res)=> {
 // * Root Route
 router.get('/api', (req, res)=> {
     res.json({
-        'Users': `http://localhost:${PORT}/api/users`
+        'Users': `http://localhost:${PORT}/api/user`
     })
 })
 
-router.use('/api/users', require('./api/userRoutes'))
+router.use('/api/user', require('./api/userRoutes'))
 
 module.exports = router
