@@ -21,6 +21,10 @@ const daoCommon = {
                 queryAction(res, error, rows, table)
             }
         )
+    },
+
+    sort: (req, res, table)=> {
+        
     }
 }
 
