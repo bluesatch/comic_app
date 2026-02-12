@@ -97,7 +97,7 @@ VALUES
 ('Tony', 'Stark', 'Iron Man', 1963, 
 (SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
 (SELECT creator_id FROM creator WHERE first_name = 'Stan' AND last_name = 'Lee')),
-('Steve', 'Rogers', 'Captian America', 1941,
+('Steve', 'Rogers', 'Captain America', 1941,
 (SELECT publisher_id FROM publisher WHERE name = 'Marvel Comics'),
 (SELECT creator_id FROM creator WHERE first_name = 'Joe' AND last_name = 'Simon')),
 ('Thor', 'Odinson', 'Thor', 1962, 
@@ -307,3 +307,94 @@ VALUES
 ('Kevin', 'Keller', 'Kevin Keller', 2010,  
 (SELECT publisher_id FROM publisher WHERE name = 'Archie Comics'),
 (SELECT creator_id FROM creator WHERE first_name = 'Dan' AND last_name = 'Parent'));
+
+INSERT INTO writer (first_name, last_name)
+VALUES
+('Stan', 'Lee'),
+('Joe', 'Simon'),
+('Len', 'Wein'),
+
+('Jerry', 'Siegel'),
+('Bill', 'Finger'),
+('William', 'Moulton Marston'),
+('Robert', 'Kanigher'),
+('John', 'Broome'),
+('Mort', 'Weisinger'),
+('Marv', 'Wolfman'),
+('Joseph', 'Samachson'),
+('Paul', 'Dini'),
+('Bill', 'Parker'),
+
+('Todd', 'McFarlane'),
+('Erik', 'Larsen'),
+('Robert', 'Kirkman'),
+('David', 'Wohl'),
+('Jim', 'Valentino'),
+('Neil', 'Gaiman'),
+('Sam', 'Kieth'),
+('Rob', 'Liefeld'),
+('Paul', 'Grist'),
+
+('Mike', 'Mignola'),
+('John', 'Arcudi'),
+('Frank', 'Miller'),
+('Paul', 'Chadwick'),
+('Jeff', 'Lemire'),
+('Eric', 'Luke'),
+('Steven', 'Grant'),
+('Robert E.', 'Howard'),
+
+('Roy', 'Thomas'),
+('Forrest J', 'Ackerman'),
+('Walter B.', 'Gibson'),
+('Johnston', 'McCulley'),
+('Fran', 'Striker'),
+('Edgar Rice', 'Burroughs'),
+('Alex', 'Raymond'),
+
+('John L.', 'Goldwater'),
+('George', 'Gladir'),
+('Dan', 'DeCarlo'),
+('Dan', 'Parent');
+
+INSERT INTO artist (first_name, last_name)
+VALUES
+('Steve','Ditko'),
+('Don','Heck'),
+('Jack','Kirby'),
+('Bill','Everett'),
+('John','Romita Sr.'),
+
+('Carmine','Infantino'),
+('Gil','Kane'),
+('Paul','Norris'),
+('George','Perez'),
+('Joe','Certa'),
+('Bruce','Timm'),
+('C.C.','Beck'),
+
+('Todd','McFarlane'),
+('Erik','Larsen'),
+('Cory','Walker'),
+('Michael','Turner'),
+('Jim','Valentino'),
+('Sam','Kieth'),
+('Rob','Liefeld'),
+('Paul','Grist'),
+
+('Mike','Mignola'),
+('Doug','Mahnke'),
+('Frank','Miller'),
+('Paul','Chadwick'),
+('Dean','Ormston'),
+('Adam','Hughes'),
+
+('Peter','Laird'),
+('Kevin','Eastman'),
+
+('Barry','Windsor-Smith'),
+('Trina','Robbins'),
+('Alex','Raymond'),
+('Bob','Montana'),
+('Dan','DeCarlo'),
+('Dan','Parent');
